@@ -3,7 +3,7 @@ type: moc
 area: backend
 status: active
 created: 2026-11-08
-updated: 2026-11-08
+updated: 2026-11-26
 tags: [moc, backend]
 related: ["[[Home]]", "[[Admin-MOC]]", "[[Mobile-MOC]]"]
 ---
@@ -16,7 +16,8 @@ related: ["[[Home]]", "[[Admin-MOC]]", "[[Mobile-MOC]]"]
 - [[Data-Model]] — Drizzle tables, migrations
 - [[Backend-Auth]] — JWT, guards, roles, Google, password reset
 - [[Notifications]] — FCM topics, delivery queue, retries
-- [[Points-Progression]] — points, levels, ranks, RPG stats, config
+- [[Points-Progression]] — points (=XP), levels, ranks, config
+- [[Gamification]] — daily check-in/streaks, quests, badges, weekly leaderboard
 - [[Rewarded-Ads]] — claim, AdMob SSV, ad events/analytics
 - [[Upload-Jobs]] — colab-jobs module: YouTube → Drive → Dailymotion on Kaggle
 - [[Backend-Integrations]] — Firebase, Cloudinary, Mailjet, Dailymotion, Kaggle, Drive

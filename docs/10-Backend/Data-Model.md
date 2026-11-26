@@ -3,7 +3,7 @@ type: note
 area: backend
 status: active
 created: 2026-11-08
-updated: 2026-11-08
+updated: 2026-11-26
 tags: [backend, db]
 related: ["[[Backend-MOC]]"]
 ---
@@ -21,7 +21,7 @@ Drizzle models `apps/backend/src/db/models/*.ts`, re-exported by `src/db/schema.
 - **channel_upload_notifications** (subscription_id, manhua_id unique), read_at
 
 ## Users & engagement
-- **users**: full_name, email/username unique, password_hash, role (`user|uploader|admin`), is_active, moderation_status (`active|restricted|suspended`) + reason/updated_at, points, level, rank ('F'), hp/mp/atk/def/luck, total_chapters_read, total_manhwas_read, avatar_url
+- **users**: full_name, email/username unique, password_hash, role (`user|uploader|admin`), is_active, moderation_status (`active|restricted|suspended`) + reason/updated_at, points (=XP), level, rank ('F'), total_chapters_read, total_manhwas_read, total_comments_posted, timezone ('UTC'), current_streak, longest_streak, last_check_in_date, avatar_url (hp..luck dropped in 0049)
 - **favorites**, **manhua_likes**, **manhua_views** — unique (user, manhua)
 - **comments**: parent_comment_id self-FK; **comment_reactions** (comment, user unique) like/dislike
 - **watch_progress** (user, manhua unique): chapter_id, progress_percentage numeric(5,2), progress_seconds, last_read_at
@@ -33,8 +33,14 @@ Drizzle models `apps/backend/src/db/models/*.ts`, re-exported by `src/db/schema.
 ## Ads & progression
 - **ad_rewards**: external_reward_id unique, provider, placement_id, points_awarded
 - **ad_events**: ad_type, event_type, placement_id, metadata jsonb
-- **progression_config** single row: points_chapter_completion 10, points_rewarded_ad 5, rewarded_ad_daily_limit 5, require_ad_ssv false, completion_threshold_percent 90, level_base_threshold 100, level_growth_per_level 25, rank_thresholds `F:0,E:100,D:250,C:1000,B:2500,A:5000,S:8000,SS:12000,SSS:20000`, rpg base/growth/divisor cols
+- **progression_config** single row: points_chapter_completion 10, points_rewarded_ad 5, rewarded_ad_daily_limit 5, require_ad_ssv false, completion_threshold_percent 90, level_base_threshold 100, level_growth_per_level 25, rank_thresholds `F:0,E:100,D:250,C:1000,B:2500,A:5000,S:8000,SS:12000,SSS:20000`, login_xp_base 10, login_xp_streak_step 5, login_xp_streak_cap 7 (rpg_* dropped in 0049)
 - **progression_events**, **rank_progression_history** — audit, unique per source
+
+## Gamification (0049, [[Gamification]])
+- **xp_awards** ledger: source_type `daily_login|quest|achievement`, source_key unique per user, xp
+- **user_daily_stats** (user, local_date unique): videos_completed, stories_completed, watch_seconds, comments_posted
+- **quests**: title, metric, target, xp, is_active, sort_order (seeded 4)
+- **achievements**: key unique, title, description, icon, metric, threshold, xp (seeded 8); **user_achievements** (user, achievement unique)
 
 ## Notifications
 - **device_push_tokens**: token unique, provider fcm, platform, app_version, is_active, failure_count

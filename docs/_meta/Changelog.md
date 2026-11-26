@@ -3,7 +3,7 @@ type: meta
 area: meta
 status: active
 created: 2026-11-08
-updated: 2026-11-11
+updated: 2026-11-26
 tags: [meta, changelog]
 related: ["[[Home]]", "[[Conventions]]"]
 ---
@@ -11,6 +11,11 @@ related: ["[[Home]]", "[[Conventions]]"]
 
 Newest first. Format: `- YYYY-MM-DD · area · what changed · [[notes]]`
 
+- 2026-11-26 · backend+admin+mobile · Gamification v1 (P0+P1): daily check-in + streak XP, admin-editable daily quests, badges, weekly UTC leaderboard, Rewards screen; RPG stats removed (single XP); migration 0049; fixed `/ads/claim` Date-param 500. Uncommitted: backend/admin `feat/gamification`, mobile on `release/1.1.0` · [[Gamification]] [[Mobile-Rewards]] [[ADR-007-single-xp-gamification]] [[2026-11-26-date-param-in-raw-sql]]
+- 2026-11-26 · mobile · Analytics verified on physical device: collection + debug mode on, screen_view logged; rest of event pass pending · [[Analytics-Crashlytics]]
+- 2026-11-26 · mobile · Analytics P0/P1 event set: video_start/progress/complete (progress hook), favorite_add, creator_follow, share_content (+ utm referrer on shared Play links), notification_open; renamed earlier episode_play/add_to_favorites/channel_subscribe; quest_complete not built (no quest feature) · [[Analytics-Crashlytics]]
+- 2026-11-26 · mobile · Firebase Analytics + Crashlytics added (`src/services/analytics.ts`): screen views, 7 core events, user id, ErrorBoundary errors, install attribution via the SDK's built-in Play Install Referrer; collection off in `__DEV__`; in-app privacy text updated · [[Analytics-Crashlytics]] [[ADR-006-firebase-analytics-crashlytics]]
+- 2026-11-11 · release · Android 1.1.0 (versionCode 6) prepared on mobile `release/1.1.0`: version bump + `release-notes/1.1.0.md`, AAB built with `.env.prod` and a fresh Metro cache (`bundleRelease` without `clean` — `gradlew clean` fails on stale `.cxx` CMake dirs); signed with the existing upload key, 27 MB, prod URLs/ad ids verified in the bundle · [[Play-Store-Release]] [[Android-Build]]
 - 2026-11-11 · meta · Pushed `main`: backend `ed5193d`, mobile `594b96b`, root `23c5fb7` (admin unchanged). Backend deploy needed before the new app build (SeeAll Popular) · [[Redesign-Roadmap]]
 - 2026-11-11 · meta · Steps 16–23 merged (fast-forward) into local `main`: mobile `594b96b`, backend `ed5193d` (pagination sweep); not pushed. Q-04 finding: site is Blogger (ghs.google.com) → can't host `/.well-known/assetlinks.json`; App Links need a separate subdomain (proposed `link.` on Firebase Hosting) · [[Redesign-Roadmap]]
 - 2026-11-11 · mobile · Q-03 resolved: hosted Privacy/Terms URLs + support email set in `.env`/`.env.stage`/`.env.prod` (R-11 done); hosted-policy gaps listed · [[Mobile-Settings]] [[Redesign-Decision-Log]]

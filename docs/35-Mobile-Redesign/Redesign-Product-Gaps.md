@@ -3,7 +3,7 @@ type: note
 area: mobile
 status: draft
 created: 2026-11-08
-updated: 2026-11-08
+updated: 2026-11-26
 tags: [mobile, redesign, product]
 related: ["[[Mobile-Redesign-MOC]]", "[[Redesign-UI-UX-Audit]]", "[[Redesign-Roadmap]]"]
 ---
@@ -58,5 +58,5 @@ Scoring:
 | Backend-managed app config/version table | [[ADR-001-android-only-store-driven]] |
 | Social feed / follow users | Out of product scope; comments suffice |
 | Rating system | Low signal at current scale; likes exist |
-| Redesigned RPG system mechanics | Keep mechanics; only fix presentation (PG-01..04) |
+| Redesigned RPG system mechanics | Keep mechanics; only fix presentation (PG-01..04). **Superseded 2026-11-26**: RPG stats removed, single XP ([[ADR-007-single-xp-gamification]]) |
 | Multi-step signup wizard | Adds steps; reduce fields instead |

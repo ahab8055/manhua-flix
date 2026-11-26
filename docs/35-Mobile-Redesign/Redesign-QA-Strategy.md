@@ -3,7 +3,7 @@ type: note
 area: mobile
 status: draft
 created: 2026-11-08
-updated: 2026-11-11
+updated: 2026-11-26
 tags: [mobile, redesign, qa, testing]
 related: ["[[Mobile-Redesign-MOC]]", "[[Redesign-Roadmap]]", "[[Android-Build]]"]
 ---
@@ -74,5 +74,5 @@ Prerequisite (R-60): jest mocks for `react-native-mmkv`, `@react-native-firebase
 ## Release validation
 - [ ] `./gradlew bundleRelease` succeeds; version bumped ([[Play-Store-Release]]).
 - [ ] Internal testing track install; Play pre-launch report clean (a11y warnings reviewed).
-- [ ] Data safety form updated to match the privacy policy (R-11).
+- [ ] Data safety form updated to match the privacy policy (R-11). Now also declare Firebase Analytics + Crashlytics (app activity, app info & performance, device IDs) — [[Analytics-Crashlytics]].
 - [ ] Store screenshots re-shot if the UI materially differs ([[Play-Store-Screenshots]]).

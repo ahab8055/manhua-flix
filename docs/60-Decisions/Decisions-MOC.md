@@ -3,7 +3,7 @@ type: moc
 area: meta
 status: active
 created: 2026-11-08
-updated: 2026-11-11
+updated: 2026-11-26
 tags: [moc, adr]
 related: ["[[Home]]"]
 ---
@@ -16,3 +16,5 @@ related: ["[[Home]]"]
 | 003 | [[ADR-003-redesign-artifact-first]] | mobile | accepted |
 | 004 | [[ADR-004-graphify-auto-sync]] | meta | superseded (manual sync, 2026-11-11) |
 | 005 | [[ADR-005-persisted-query-cache]] | mobile | accepted (Step 23) |
+| 006 | [[ADR-006-firebase-analytics-crashlytics]] | mobile | accepted |
+| 007 | [[ADR-007-single-xp-gamification]] | backend+mobile | accepted |

@@ -3,7 +3,7 @@ type: feature
 area: mobile
 status: active
 created: 2026-11-09
-updated: 2026-11-11
+updated: 2026-11-26
 tags: [feature, mobile, profile, progression, redesign]
 related: ["[[My-List]]", "[[Mobile-Settings]]", "[[Points-Progression]]", "[[Mobile-UI-Kit]]"]
 ---
@@ -11,13 +11,12 @@ related: ["[[My-List]]", "[[Mobile-Settings]]", "[[Points-Progression]]", "[[Mob
 
 ## What it does
 - Tab `Profile` → `src/screens/app/profile/ProfileScreen.tsx` (old 1566-line file deleted). `Screen` + `AppHeader` title with gear → Settings.
-- **Signed in:** `IdentityCard` (avatar/initials + edit, name, @handle, email, compact `RankBadge`, level bar from server `levelProgress`, "Max level" when `pointsToNextLevel === null`, totals Episodes / Series / My List, member since) → `StatsCard` → shortcuts (Continue watching / My List / Watch history → My List segments; Notifications with unread count; Settings).
+- **Signed in:** `IdentityCard` (avatar/initials + edit, name, @handle, email, compact `RankBadge`, level bar from server `levelProgress`, "Max level" when `pointsToNextLevel === null`, totals Episodes / Series / My List, member since) → Rewards row → shortcuts (Continue watching / My List / Watch history → My List segments; Notifications with unread count; Settings).
 - **Guest:** welcome card (Continue with Google → AuthPromptSheet, Sign in, Create account), benefits list, Settings row.
 - Data: `useQuery(queryKeys.myProfile())` + refetch on focus; pull-to-refresh via `useRefreshControl` (spinner only on pull). `ProgressionMilestoneHost` still listens to that cache.
 
 ## Stats (Q-08 → D-34)
-- `StatsCard.tsx`: collapsed by default; open state per device in MMKV `profile_stats_open`.
-- Bars share one ceiling = next multiple of 100 above the highest stat (`statCeiling`), icons from the set: HP `heart`, MP `bolt`, ATK `sword`, DEF `shield`, LUCK `sparkle`. Backend stats are unbounded, so there is no true max.
+- ~~`StatsCard.tsx`~~ deleted 2026-11-26 (RPG stats removed, [[ADR-007-single-xp-gamification]]). Rewards row (streak value) → [[Mobile-Rewards]]; IdentityCard level bar uses `rewards/model.ts levelBar`, copy says XP.
 
 ## Edit profile (`EditProfileSheet.tsx`, fixes P-05)
 - Name (backend `fullName`, new), Username (client regex = backend `^[a-zA-Z0-9_]{3,100}$`), photo Change / Remove / Keep.

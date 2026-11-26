@@ -3,7 +3,7 @@ type: moc
 area: mobile
 status: active
 created: 2026-11-08
-updated: 2026-11-11
+updated: 2026-11-26
 tags: [moc, mobile]
 related: ["[[Home]]", "[[ADR-001-android-only-store-driven]]"]
 ---
@@ -18,12 +18,14 @@ related: ["[[Home]]", "[[ADR-001-android-only-store-driven]]"]
 - [[Video-Playback]] — Dailymotion native SDK + WebView fallback
 - [[Mobile-Ads]] — AdMob banners + rewarded
 - [[Push-Notifications]] — FCM + notifee, topic, deep links
+- [[Analytics-Crashlytics]] — Firebase Analytics events, screen views, Crashlytics, install attribution
 - [[In-App-Update]] — Kotlin Play In-App Updates force update
 - [[Mobile-Theme]] — colors, fonts, splash
 - [[Mobile-Comments]] — Comments preview + full screen, optimistic votes, edit/delete own, one-level replies (Step 15)
 - [[Mobile-Channels]] — Channels tab + ChannelDetail, shared subscription hook (Step 12)
 - [[Mobile-Search]] — Search tab: suggestions, paged results with Status/Sort, recents, popular (Step 11)
-- [[Mobile-Profile]] — Profile tab: identity, collapsible stats, edit sheet, progression overlays (Step 10)
+- [[Mobile-Profile]] — Profile tab: identity, edit sheet, progression overlays (Step 10; RPG stats card removed 2026-11-26)
+- [[Mobile-Rewards]] — Rewards screen: XP bar, streak, daily quests, badges, weekly leaderboard; daily check-in host
 - [[My-List]] — My List tab: Continue / Favorites / History, infinite lists, Undo removes (Step 9)
 - [[Mobile-Settings]] — Settings + Delete account screens (Step 8)
 - [[Mobile-UI-Kit]] — shared redesign components + icons + dev gallery

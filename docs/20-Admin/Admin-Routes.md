@@ -3,7 +3,7 @@ type: note
 area: admin
 status: active
 created: 2026-11-08
-updated: 2026-11-08
+updated: 2026-11-26
 tags: [admin, routes]
 related: ["[[Admin-MOC]]"]
 ---
@@ -29,5 +29,6 @@ Protected pages wrap in `<AdminShell>` (`src/components/admin-shell.tsx`). List 
 | `/comments` | admin | moderation feed; optimistic delete |
 | `/notifications` | admin | delivery overview, content notification (new_manhua/new_chapter), broadcast composer (allUsers / userIds / channelSubscribers), process pending, failed/activity logs; URL prefixes `b_`,`f_`,`a_` |
 | `/ad-analytics` | admin | banner impressions, rewarded completions, points; top placements; daily (7/14/30d) |
-| `/progression` | admin | singleton progression config (points, levels, ranks, RPG stats, `requireAdSsv`); PUT |
+| `/progression` | admin | singleton progression config (XP rewards, levels, ranks, daily login XP, `requireAdSsv`); PUT |
+| `/gamification` | admin | inline-editable tables for daily quests + achievements ([[Gamification]]) |
 | `/settings/genres` | admin | genre CRUD inline |
