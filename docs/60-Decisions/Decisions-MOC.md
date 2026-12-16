@@ -3,7 +3,7 @@ type: moc
 area: meta
 status: active
 created: 2026-11-08
-updated: 2026-11-26
+updated: 2026-12-16
 tags: [moc, adr]
 related: ["[[Home]]"]
 ---
@@ -18,3 +18,6 @@ related: ["[[Home]]"]
 | 005 | [[ADR-005-persisted-query-cache]] | mobile | accepted (Step 23) |
 | 006 | [[ADR-006-firebase-analytics-crashlytics]] | mobile | accepted |
 | 007 | [[ADR-007-single-xp-gamification]] | backend+mobile | accepted |
+| 008 | [[ADR-008-admin-redesign-red-dark]] | admin | accepted |
+| 009 | [[ADR-009-remove-uploader-role]] | backend+admin | accepted |
+| 010 | [[ADR-010-kaggle-job-state-and-auto-handoff]] | backend+admin+pipelines | accepted |

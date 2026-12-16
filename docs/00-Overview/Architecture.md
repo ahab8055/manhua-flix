@@ -3,7 +3,7 @@ type: note
 area: overview
 status: active
 created: 2026-11-08
-updated: 2026-11-08
+updated: 2026-12-13
 tags: [overview, architecture]
 related: ["[[Home]]", "[[Tech-Stack]]"]
 ---
@@ -19,7 +19,7 @@ related: ["[[Home]]", "[[Tech-Stack]]"]
  Mobile plays chapters from Dailymotion (native SDK / embed)
 ```
 
-- Single backend serves both clients; same JWT login, roles `user | uploader | admin` ([[Backend-Auth]]).
+- Single backend serves both clients; same JWT login, roles `user | admin` ([[Backend-Auth]]).
 - Content model: Channel → Manhua → Chapter (Dailymotion video) ([[Data-Model]]).
 - Engagement: favorites, likes, comments, watch progress/history, search history, subscriptions.
 - Gamification: points → level → rank F…SSS + RPG stats ([[Points-Progression]]), rewarded ads ([[Rewarded-Ads]]).

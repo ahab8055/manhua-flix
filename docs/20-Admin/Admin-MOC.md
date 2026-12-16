@@ -3,15 +3,15 @@ type: moc
 area: admin
 status: active
 created: 2026-11-08
-updated: 2026-11-08
+updated: 2026-12-13
 tags: [moc, admin]
 related: ["[[Home]]", "[[Backend-MOC]]"]
 ---
 # Admin MOC
 
-`apps/admin` — Next.js 15 App Router, React 18, TanStack Query 5, axios, js-cookie, Tailwind 3. Submodule `ahab8055/manhua-flix-admin`. All pages client-rendered (`"use client"`), alias `@/*` → `src/*`. Dev port 3000.
+`apps/admin` — Next.js 15 App Router, React 18, TanStack Query 5, axios, js-cookie, Tailwind 3, Recharts 3. Design: [[ADR-008-admin-redesign-red-dark]]. Submodule `ahab8055/manhua-flix-admin`. All pages client-rendered (`"use client"`), alias `@/*` → `src/*`. Dev port 3000.
 
-Roles: `admin` (everything) and `uploader` (manhuas + channels only).
+Role: `admin` only ([[ADR-009-remove-uploader-role]]). Channel "owners" are a data relation, not a panel role.
 
 - [[Admin-Routes]] — every page + what it does
 - [[Account-Deletion]] — deletion request review (cross-app feature note)

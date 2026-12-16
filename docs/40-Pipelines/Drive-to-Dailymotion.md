@@ -3,7 +3,7 @@ type: pipeline
 area: pipelines
 status: active
 created: 2026-11-08
-updated: 2026-11-08
+updated: 2026-12-16
 tags: [pipeline, dailymotion, drive]
 related: ["[[Pipelines-MOC]]", "[[Upload-Jobs]]", "[[Video-Playback]]"]
 ---
@@ -16,6 +16,8 @@ Deployed: `apps/backend/src/colab-jobs/kaggle-worker-dailymotion.ipynb` (older `
 
 ## Auth
 `POST https://oauth2.dailymotion.com/v2/token` `grant_type=client_credentials`, scope `video.manage account.read` — needs **Private API key** (Dailymotion Studio → Organization → API keys). Password grant no longer works. Profile from `GET /v2/me` `profiles`.
+
+Claim first, then Dailymotion + Drive login inside the job `try` (failure → `/fail`, visible). Missing DM creds → `RuntimeError`.
 
 ## Per part (sorted by `partNumber`, skip already in `resultUrls`)
 1. `SessionQuota` (job uploads last 24h; 15 videos / 10h).

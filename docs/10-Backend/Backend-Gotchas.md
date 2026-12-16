@@ -3,7 +3,7 @@ type: note
 area: backend
 status: active
 created: 2026-11-08
-updated: 2026-11-09
+updated: 2026-12-13
 tags: [backend, gotcha, security]
 related: ["[[Backend-MOC]]", "[[Bugs-MOC]]"]
 ---
@@ -30,9 +30,9 @@ Not fixed unless noted.
 - Google-only users can't `DELETE /users/me` (random password) → mobile uses `POST /account-deletion-requests/me` instead ([[Account-Deletion]]).
 - `pnpm exec eslint` crashes: "outdated version of the 'jiti' library" (eslint 9.39 + jiti 1.21.7). Lint unverified until jiti bumped (2026-11-08).
 - Channel public routes used to include unpublished drafts (lists, counts, recent covers) — fixed 2026-11-09 on `feat/channels-cleanup`.
-- **jsonb double-encoded on write** (drizzle 0.31 + postgres-js): `manhuas.genres` etc. stored as JSON strings → raw SQL jsonb ops miss them. Use `genresArray()` in manhuas.service; see [[2026-11-09-genre-filter-misses-double-encoded-jsonb]].
+- **jsonb double-encoded on write** (drizzle 0.31 + postgres-js): `manhuas.genres` etc. stored as JSON strings → raw SQL jsonb ops miss them. Use `genresArray()` in manhuas.service; see [[2026-11-09-genre-filter-misses-double-encoded-jsonb]]. Params too: `${str}::jsonb` gets re-encoded → compare as text instead.
 - Refresh tokens are stateless JWT, no revocation table; `logout` is a no-op. Disabling `is_active` is the only kill switch.
-- No API to grant `uploader`.
+- ~~No API to grant `uploader`~~ — role removed 2026-12-13; leftover `role='uploader'` rows (if any) just fail every role guard ([[ADR-009-remove-uploader-role]]).
 
 ## Ops
 - Notification retry timer unreliable on Vercel.

@@ -3,7 +3,7 @@ type: note
 area: backend
 status: active
 created: 2026-11-08
-updated: 2026-11-26
+updated: 2026-12-16
 tags: [backend, db]
 related: ["[[Backend-MOC]]"]
 ---
@@ -15,13 +15,13 @@ Drizzle models `apps/backend/src/db/models/*.ts`, re-exported by `src/db/schema.
 - **manhuas**: title, slug (unique), channel_id→channels (set null), description, cover_url, title_image_url, author, status (`ongoing|completed|hiatus|dropped`), total_chapters, view/like/dislike/favorite counts, genres jsonb string[], is_published, is_featured, featured_order
 - **chapters**: manhua_id, chapter_number (unique per manhua), title, dailymotion_video_url/_id/_embed_url, page_urls jsonb[], is_published
 - **genres**: name, slug (unique)
-- **channels**: name, handle, description, avatar_url, banner_url, uploader_user_id (set null), verified, subscriber_count
+- **channels**: name, handle, description, avatar_url, banner_url, uploader_user_id (set null; primary owner — name kept, not a role), verified, subscriber_count
 - **channel_owners** (channel_id, user_id unique), assigned_by_user_id
 - **channel_subscriptions** (channel_id, user_id unique), notifications_enabled, pinned_order, pinned_at
 - **channel_upload_notifications** (subscription_id, manhua_id unique), read_at
 
 ## Users & engagement
-- **users**: full_name, email/username unique, password_hash, role (`user|uploader|admin`), is_active, moderation_status (`active|restricted|suspended`) + reason/updated_at, points (=XP), level, rank ('F'), total_chapters_read, total_manhwas_read, total_comments_posted, timezone ('UTC'), current_streak, longest_streak, last_check_in_date, avatar_url (hp..luck dropped in 0049)
+- **users**: full_name, email/username unique, password_hash, role (`user|admin`; `uploader` removed 2026-12-13, no migration), is_active, moderation_status (`active|restricted|suspended`) + reason/updated_at, points (=XP), level, rank ('F'), total_chapters_read, total_manhwas_read, total_comments_posted, timezone ('UTC'), current_streak, longest_streak, last_check_in_date, avatar_url (hp..luck dropped in 0049)
 - **favorites**, **manhua_likes**, **manhua_views** — unique (user, manhua)
 - **comments**: parent_comment_id self-FK; **comment_reactions** (comment, user unique) like/dislike
 - **watch_progress** (user, manhua unique): chapter_id, progress_percentage numeric(5,2), progress_seconds, last_read_at
@@ -49,8 +49,8 @@ Drizzle models `apps/backend/src/db/models/*.ts`, re-exported by `src/db/schema.
 - **push_notification_deliveries**: status pending…, attempt_count, max_attempts 3, next_attempt_at, broadcast_id, device_token_id
 
 ## Pipeline
-- **colab_jobs**: kind (`legacy|youtube_to_drive|drive_to_dailymotion`), parent_job_id self, status (`pending|running|done|failed|paused`), youtube_url, quality, playlist fields, drive_* fields, drive_files jsonb, split_hours/minutes (1/55), start_part_number, resume_at_seconds, dailymotion_channel/tags, result_urls jsonb, progress_*, log_tail, claimed_at
+- **colab_jobs**: kind (`legacy|youtube_to_drive|drive_to_dailymotion`), parent_job_id self, status (`pending|running|done|failed|paused`), youtube_url, quality, playlist fields, drive_* fields, drive_files jsonb, split_hours/minutes (1/55), start_part_number, resume_at_seconds, dailymotion_channel/tags, result_urls jsonb, progress_*, log_tail, kaggle_status/version/error/url/triggered_at/checked_at ([[ADR-010-kaggle-job-state-and-auto-handoff]]), claimed_at
 - **youtube_cookies** single row id=1: cookies_txt, cookie_count, expires_at
 
 ## Migrations `apps/backend/drizzle/`
-49 SQL (`0000_thick_mimic` … `0048_colab_jobs_log_tail`). Later ones hand-written (`ADD COLUMN IF NOT EXISTS`). **Snapshots missing for 0046–0048** → `drizzle-kit generate` may re-diff. `drizzle.config.ts`: schema `./src/db/models/*.ts`, out `./drizzle`.
+49 SQL (`0000_thick_mimic` … `0048_colab_jobs_log_tail`). Later ones hand-written (`ADD COLUMN IF NOT EXISTS`). `0049_gamification`, `0050_colab_jobs_kaggle_state` also hand-written. **Snapshots missing for 0046–0050** → `drizzle-kit generate` may re-diff. `drizzle.config.ts`: schema `./src/db/models/*.ts`, out `./drizzle`.

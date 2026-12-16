@@ -3,7 +3,7 @@ type: module
 area: pipelines
 status: active
 created: 2026-11-08
-updated: 2026-11-08
+updated: 2026-12-16
 tags: [pipeline, backend]
 related: ["[[Pipelines-MOC]]", "[[Backend-MOC]]", "[[Admin-Routes]]"]
 ---
@@ -12,7 +12,7 @@ related: ["[[Pipelines-MOC]]", "[[Backend-MOC]]", "[[Admin-Routes]]"]
 Backend `apps/backend/src/colab-jobs/`: `colab-jobs.controller.ts`, `colab-jobs.service.ts`, `kaggle-kernels.service.ts`, `youtube-cookies.service.ts`, `cookie-merge.ts`, `colab-job-secret.guard.ts`, notebooks (copied to `dist` via `nest-cli.json` assets). Admin UI `/upload-jobs` ([[Admin-Routes]]).
 
 ## Routes
-R(admin,uploader): `POST /colab-jobs` (queue `youtube_to_drive` + trigger Kaggle), `GET /colab-jobs` (+`related`, `inFlightCount`), `GET /colab-jobs/:id`, `GET /:id/logs?kaggle=`, `POST /:id/drive-folder` (trash Drive folder), `DELETE /:id`, `POST /:id/run` (`prepareRerun(startPartNumber?)`), `GET /cookies/status`, `POST /cookies` (merge into `youtube_cookies` id=1, ≤2MB).
+R(admin): `POST /colab-jobs` (queue `youtube_to_drive` + trigger Kaggle), `GET /colab-jobs` (+`related`, `inFlightCount`), `GET /colab-jobs/:id`, `GET /:id/logs?kaggle=`, `POST /:id/drive-folder` (trash Drive folder), `DELETE /:id`, `POST /:id/run` (`prepareRerun(startPartNumber?)`), `GET /cookies/status`, `POST /cookies` (merge into `youtube_cookies` id=1, ≤2MB).
 Secret (`x-colab-secret`): `GET /pending?kind=` (claim, optimistic retry ×5), `GET /cookies`, `POST /:id/progress|status|log|complete|fail` (log tail cap 200k chars).
 
 ## Lifecycle
@@ -21,11 +21,21 @@ Secret (`x-colab-secret`): `GET /pending?kind=` (claim, optimistic retry ×5), `
 - Drive job complete needs folder + ≥1 part → auto child `drive_to_dailymotion` (`parentJobId`). Dailymotion complete needs `resultUrls`.
 - Pause/fail carries checkpoint → resumable, skips done parts.
 - Dailymotion caps: 15 videos / 10h per 24h (admin batch preview).
+- Drive complete → backend auto-starts DM notebook (`startWorker(child)`); DM `paused` > 24h → auto-restart on list load ([[ADR-010-kaggle-job-state-and-auto-handoff]]).
+- Kaggle state cols `kaggle_status|version|error|url|triggered_at|checked_at` (mig `0050`); refreshed on `GET /colab-jobs` ≤ every 30s (`refreshKaggleState`). `push_failed` = ours.
+- `prepareRerun` allows `running` when Kaggle run ended (dead worker).
 
 ## Kaggle trigger `KaggleKernelsService.triggerWorker`
 1. Replace `__INJECTED_SECRETS_B64__` in notebook with base64 JSON (COLAB_JOB_SECRET, GDRIVE_*, DAILYMOTION_*, API_BASE).
 2. `POST https://www.kaggle.com/api/v1/kernels/push` (private, internet, no GPU), Basic or Bearer (`KGAT_` tokens).
 3. Find kernel by title; 409 → update. Drive worker attaches `KAGGLE_COOKIE_DATASET`.
+4. Before push: notebook `queued`/`running` → no push, `attached: true` (running loop claims the job).
 - Slugs: `KAGGLE_KERNEL_SLUG_DRIVE` (default `youtube-to-google-drive`), `KAGGLE_KERNEL_SLUG_DAILYMOTION` (default `google-drive-to-dailymotion`).
 - Worker secret lookup: env → Kaggle `UserSecretsClient` → injected payload.
 - Backend copies add log shipping (redacted, 15s flush), live status, 720p preference, 20GB source cap, disk check, batching.
+
+## Gotcha: job stuck `pending`, empty log
+- Was: DM worker logged in before `claim_job()` → silent pending. Fixed 2026-12-16: logs in after claim; trigger errors stored in `kaggle_error`; admin flags stuck (`src/lib/colab-job-phase.ts`).
+- Debug: admin logs `?kaggle=1` (latest Kaggle run log) or Kaggle UI for `google-drive-to-dailymotion`; check concurrent Kaggle sessions.
+- 2026-12-16: job #72 (child of #71) hit this. Root cause: Kaggle `google-drive-to-dailymotion` v36 stuck `queued` since 2026-12-13 09:17Z (`GET /api/v1/kernels/status`); later Start pushes made no new version. Fix: cancel queued run in Kaggle UI, press Start again. Drive token + part files OK.
+- Check: `GET https://www.kaggle.com/api/v1/kernels/status?userName=<u>&kernelSlug=<slug>` (Bearer `KAGGLE_KEY`).

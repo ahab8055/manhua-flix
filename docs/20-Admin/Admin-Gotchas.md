@@ -3,14 +3,14 @@ type: note
 area: admin
 status: active
 created: 2026-11-08
-updated: 2026-11-08
+updated: 2026-12-13
 tags: [admin, gotcha]
 related: ["[[Admin-MOC]]", "[[Bugs-MOC]]"]
 ---
 # Admin Gotchas (scan 2026-11-08)
 
 Not yet fixed unless noted.
-1. Uploader sees `/upload-jobs` in nav but middleware bounces them to `/manhuas`.
+1. ~~Uploader sees `/upload-jobs` in nav~~ — moot: uploader role removed 2026-12-13 ([[ADR-009-remove-uploader-role]]).
 2. Concurrent 401s each start own refresh — races if backend rotates refresh tokens.
 3. Refresh skips `saveSession` if `mf_admin_user` cookie missing, still retries.
 4. Middleware checks cookie presence only; role from client-writable cookie.

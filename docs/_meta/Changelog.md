@@ -3,7 +3,7 @@ type: meta
 area: meta
 status: active
 created: 2026-11-08
-updated: 2026-11-26
+updated: 2026-12-16
 tags: [meta, changelog]
 related: ["[[Home]]", "[[Conventions]]"]
 ---
@@ -11,6 +11,16 @@ related: ["[[Home]]", "[[Conventions]]"]
 
 Newest first. Format: `- YYYY-MM-DD · area · what changed · [[notes]]`
 
+- 2026-12-16 · backend+admin · Kaggle job state cols, auto DM hand-off, stuck detection, daily-cap auto-resume, claim-before-login · [[ADR-010-kaggle-job-state-and-auto-handoff]] [[Upload-Jobs]]
+- 2026-12-16 · pipelines · DM job #72 stuck pending: Kaggle DM kernel v36 stuck `queued` since 12-13 · [[Upload-Jobs]]
+
+- 2026-12-13 · admin · Redesign cleanup: 24 error boxes → `ErrorState`, 16 status pills → `Badge`, list empties → `EmptyState`, all tables on `.table-head/.table-body/.table-empty`, gamification editor restyled (aria-labels, empty row), leftover translucent boxes → tokens, ✕ glyph → icon; uncommitted · [[Admin-Shared-UI]]
+- 2026-12-13 · admin · Redesign phase 4: all pages on `globals.css` component classes (192 class strings), red/orange → brand/amber, page loaders → `ListSkeleton`, notification stats → `StatCard`, search input/multi-select fixed; visual QA via headless Chrome + mock API; uncommitted · [[Admin-Shared-UI]] [[ADR-008-admin-redesign-red-dark]]
+- 2026-12-13 · backend+admin · Removed `uploader` role (role only): guards admin-only, manhua owner check + `isUserChannelOwner`/`assertCanManageChannel` deleted, admin login/middleware/nav admin-only, channel UI says "owner"; channel ownership + owner notifications kept; no migration (leftover uploader rows get no access); uncommitted in backend + admin · [[ADR-009-remove-uploader-role]]
+- 2026-12-13 · admin · Admin redesign: OLED dark tokens (gray override + `brand` red scale), Fira Sans/Code, new shell (grouped nav, mobile drawer, breadcrumb topbar), `components/ui` + Recharts `components/charts`, dashboard rebuilt as bento with XP area chart/delivery donut/distribution bars, ad-analytics trend chart; all indigo/purple removed; uncommitted in admin submodule · [[ADR-008-admin-redesign-red-dark]] [[Admin-Shared-UI]]
+- 2026-12-10 · backend · admin Manhuas genre filter returned empty (jsonb param double-encoded); now uses `buildGenreFilter` · [[2026-11-09-genre-filter-misses-double-encoded-jsonb]]
+- 2026-11-26 · mobile · `yarn release:android` script (prod AAB, fresh Metro TMPDIR, long Gradle HTTP timeout after a Maven read-timeout on slow network) · [[Android-Build]]
+- 2026-11-26 · release · Android 1.1.1 (versionCode 7) prepared on mobile `release/1.1.1` (gamification): version bump + `release-notes/1.1.1.md`, AAB built with `.env.prod` + fresh Metro cache; submodules on merged `main` (backend `9025611`, admin `c6a8e56`, mobile `9290f96`). Prod DB backup + migrate 0049 + deploy left to user · [[Play-Store-Release]] [[Android-Build]]
 - 2026-11-26 · backend+admin+mobile · Gamification v1 (P0+P1): daily check-in + streak XP, admin-editable daily quests, badges, weekly UTC leaderboard, Rewards screen; RPG stats removed (single XP); migration 0049; fixed `/ads/claim` Date-param 500. Uncommitted: backend/admin `feat/gamification`, mobile on `release/1.1.0` · [[Gamification]] [[Mobile-Rewards]] [[ADR-007-single-xp-gamification]] [[2026-11-26-date-param-in-raw-sql]]
 - 2026-11-26 · mobile · Analytics verified on physical device: collection + debug mode on, screen_view logged; rest of event pass pending · [[Analytics-Crashlytics]]
 - 2026-11-26 · mobile · Analytics P0/P1 event set: video_start/progress/complete (progress hook), favorite_add, creator_follow, share_content (+ utm referrer on shared Play links), notification_open; renamed earlier episode_play/add_to_favorites/channel_subscribe; quest_complete not built (no quest feature) · [[Analytics-Crashlytics]]

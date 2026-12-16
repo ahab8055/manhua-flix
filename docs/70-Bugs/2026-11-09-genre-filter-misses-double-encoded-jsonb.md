@@ -3,7 +3,7 @@ type: bug
 area: backend
 status: open
 created: 2026-11-09
-updated: 2026-11-09
+updated: 2026-12-10
 tags: [bug, backend, search, jsonb, drizzle]
 related: ["[[Mobile-Search]]", "[[Backend-Gotchas]]", "[[Data-Model]]"]
 ---
@@ -23,5 +23,11 @@ related: ["[[Mobile-Search]]", "[[Backend-Gotchas]]", "[[Data-Model]]"]
 - `apps/backend/src/manhuas/manhuas.service.ts` `genresArray()`: unwrap jsonb strings that start with `[`; used in all 3 places. Backend `f675d7f` on `feat/search-filters` (not deployed).
 - Not yet done: data cleanup (`update manhuas set genres = (genres #>> '{}')::jsonb where jsonb_typeof(genres)='string'`) and stopping new double-encoded writes (upgrade drizzle-orm ≥ 0.33 with postgres-js jsonb fix, or write via `sql\`${JSON.stringify(v)}::jsonb\``). Other jsonb columns (chapters, colab_jobs, ad_events, notification tables) likely affected the same way.
 
+## Follow-up 2026-12-10: admin genre filter still empty
+- Symptom: admin Manhuas list → Genre dropdown → empty list (app search fine).
+- Cause: `findAllForAdmin` used `genresArray() @> ${JSON.stringify([genre])}::jsonb`. The `::jsonb` cast makes postgres-js type the **param** as jsonb and JSON-encode the already-stringified value again → needle is a jsonb string, `array @> string` = false.
+- Fix: `apps/backend/src/manhuas/manhuas.service.ts` `findAllForAdmin` reuses `buildGenreFilter([genre])` (text compare, case-insensitive). Needs backend deploy.
+
 ## How to avoid next time
+- Never pass `${string}::jsonb` params through drizzle+postgres-js; compare as text.
 - Any SQL over jsonb columns: go through a normalizing helper or fix storage first. Check `jsonb_typeof` when a jsonb filter returns too few rows.
