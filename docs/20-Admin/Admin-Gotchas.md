@@ -3,7 +3,7 @@ type: note
 area: admin
 status: active
 created: 2026-11-08
-updated: 2026-12-13
+updated: 2026-12-17
 tags: [admin, gotcha]
 related: ["[[Admin-MOC]]", "[[Bugs-MOC]]"]
 ---
@@ -23,3 +23,4 @@ Not yet fixed unless noted.
 11. Chapter stores single image `pageUrls[0]`.
 12. CSV parser hand-rolled; breaks on quoted newlines; sequential, no abort.
 13. `AuthProvider.refresh()` unused; `tsconfig.tsbuildinfo` committed; `next lint` deprecated.
+- Never exclude `src/**` files from `tsconfig.json`: `next build` lints with type info (`parserOptions.project`) and fails on files outside the project. Node-run tests import `./x.ts` → `allowImportingTsExtensions` (ok since `noEmit`). Run: `node --experimental-strip-types --test src/lib/*.test.ts`.

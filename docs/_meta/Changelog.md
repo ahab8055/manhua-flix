@@ -3,7 +3,7 @@ type: meta
 area: meta
 status: active
 created: 2026-11-08
-updated: 2026-12-16
+updated: 2026-12-17
 tags: [meta, changelog]
 related: ["[[Home]]", "[[Conventions]]"]
 ---
@@ -11,6 +11,11 @@ related: ["[[Home]]", "[[Conventions]]"]
 
 Newest first. Format: `- YYYY-MM-DD · area · what changed · [[notes]]`
 
+- 2026-12-17 · backend+admin+pipelines · GitHub Actions worker host (`WORKER_HOST=github`, `upload-worker.yml`, `GithubWorkerService`), admin labels name host · [[ADR-011-github-actions-worker-host]] [[Upload-Jobs]]
+- 2026-12-17 · pipelines · Kaggle UI: account OK (phone verified, 1 active event), batch runs still queued → Kaggle-side · [[Upload-Jobs]]
+- 2026-12-17 · pipelines · deleted Kaggle notebook `youtube-to-google-drive` (stuck queued) to let backend recreate it; status refresh now clears `kaggle_status` when Kaggle returns no status · [[Upload-Jobs]]
+- 2026-12-17 · admin · build fix: test file excluded from tsconfig broke type-aware ESLint on Vercel; now `allowImportingTsExtensions` + `void test(` · [[Admin-Gotchas]]
+- 2026-12-17 · backend · `kaggle_triggered_at` only from our push; dropped Kaggle `lastRunTime` (it is last *started* run, stays stale while queued). Kaggle runs stuck queued 12-14→12-17 account/Kaggle-side · [[Upload-Jobs]]
 - 2026-12-16 · backend+admin · Kaggle job state cols, auto DM hand-off, stuck detection, daily-cap auto-resume, claim-before-login · [[ADR-010-kaggle-job-state-and-auto-handoff]] [[Upload-Jobs]]
 - 2026-12-16 · pipelines · DM job #72 stuck pending: Kaggle DM kernel v36 stuck `queued` since 12-13 · [[Upload-Jobs]]
 

@@ -3,7 +3,7 @@ type: moc
 area: meta
 status: active
 created: 2026-11-08
-updated: 2026-12-16
+updated: 2026-12-17
 tags: [moc, adr]
 related: ["[[Home]]"]
 ---
@@ -21,3 +21,4 @@ related: ["[[Home]]"]
 | 008 | [[ADR-008-admin-redesign-red-dark]] | admin | accepted |
 | 009 | [[ADR-009-remove-uploader-role]] | backend+admin | accepted |
 | 010 | [[ADR-010-kaggle-job-state-and-auto-handoff]] | backend+admin+pipelines | accepted |
+| 011 | [[ADR-011-github-actions-worker-host]] | backend+admin+pipelines | accepted |

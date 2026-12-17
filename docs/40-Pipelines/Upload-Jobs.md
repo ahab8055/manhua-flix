@@ -3,7 +3,7 @@ type: module
 area: pipelines
 status: active
 created: 2026-11-08
-updated: 2026-12-16
+updated: 2026-12-17
 tags: [pipeline, backend]
 related: ["[[Pipelines-MOC]]", "[[Backend-MOC]]", "[[Admin-Routes]]"]
 ---
@@ -34,8 +34,20 @@ Secret (`x-colab-secret`): `GET /pending?kind=` (claim, optimistic retry ×5), `
 - Worker secret lookup: env → Kaggle `UserSecretsClient` → injected payload.
 - Backend copies add log shipping (redacted, 15s flush), live status, 720p preference, 20GB source cap, disk check, batching.
 
+## GitHub Actions host (`WORKER_HOST=github`) — [[ADR-011-github-actions-worker-host]]
+- `src/colab-jobs/github-worker.service.ts`: dispatch `upload-worker.yml` (inputs `kind`, `api_base`, `return_run_details`), attach if a run of that kind is queued/in_progress (matched by `run-name: worker <kind>`), status via `GET /actions/runs/{id}` from `kaggle_url`.
+- `ColabJobsService.useGithub()` picks host for `startWorker`, `refreshKaggleState`, `fetchRunLog`.
+- Workflow `.github/workflows/upload-worker.yml`: free disk, `WORKER_DIR` = larger of `/` and `/mnt`, Python 3.12 + ffmpeg, extracts notebook code cell, runs it. `concurrency` = one run per kind. 350 min timeout.
+- Notebooks: `WORK_DIR` honours `WORKER_DIR` env, else `/kaggle/working/...`.
+- Backend env: `WORKER_HOST`, `GITHUB_WORKER_TOKEN` (fine-grained, Actions read/write on the repo only), `GITHUB_WORKER_REPO`, `GITHUB_WORKER_REF`.
+- Repo Actions secrets: `COLAB_JOB_SECRET`, `GDRIVE_CLIENT_ID`, `GDRIVE_CLIENT_SECRET`, `GDRIVE_REFRESH_TOKEN`, `GDRIVE_PARENT_FOLDER` (optional), `DAILYMOTION_CLIENT_ID`, `DAILYMOTION_CLIENT_SECRET`, `DAILYMOTION_PROFILE_ID`.
+- Admin labels say GitHub/Kaggle from the run URL (`workerHost` in `apps/admin/src/lib/colab-job-phase.ts`).
+
 ## Gotcha: job stuck `pending`, empty log
 - Was: DM worker logged in before `claim_job()` → silent pending. Fixed 2026-12-16: logs in after claim; trigger errors stored in `kaggle_error`; admin flags stuck (`src/lib/colab-job-phase.ts`).
 - Debug: admin logs `?kaggle=1` (latest Kaggle run log) or Kaggle UI for `google-drive-to-dailymotion`; check concurrent Kaggle sessions.
 - 2026-12-16: job #72 (child of #71) hit this. Root cause: Kaggle `google-drive-to-dailymotion` v36 stuck `queued` since 2026-12-13 09:17Z (`GET /api/v1/kernels/status`); later Start pushes made no new version. Fix: cancel queued run in Kaggle UI, press Start again. Drive token + part files OK.
+- Kaggle `lastRunTime` (list/GetKernel) = last run that actually *started*; don't use it as queue time. 2026-12-17: both notebooks queued, no start since 12-14 → Kaggle-side.
+- 2026-12-17 Kaggle UI check: recreated notebook v1 "Queued…", only 1 active event, phone verified, quotas free → Kaggle-side batch queue. "Your Work" hides notebooks with no finished run. Workaround: open notebook in editor, run cells interactively (claims pending job).
+- Delete notebook: `POST https://api.kaggle.com/v1/kernels.KernelsApiService/DeleteKernel {userName,kernelSlug}`. Secrets injected at push + cookies from DB → nothing lost; backend recreates by title on next Start.
 - Check: `GET https://www.kaggle.com/api/v1/kernels/status?userName=<u>&kernelSlug=<slug>` (Bearer `KAGGLE_KEY`).
