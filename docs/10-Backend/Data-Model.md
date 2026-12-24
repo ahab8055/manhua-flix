@@ -3,7 +3,7 @@ type: note
 area: backend
 status: active
 created: 2026-11-08
-updated: 2026-12-16
+updated: 2026-12-24
 tags: [backend, db]
 related: ["[[Backend-MOC]]"]
 ---
@@ -51,6 +51,7 @@ Drizzle models `apps/backend/src/db/models/*.ts`, re-exported by `src/db/schema.
 ## Pipeline
 - **colab_jobs**: kind (`legacy|youtube_to_drive|drive_to_dailymotion`), parent_job_id self, status (`pending|running|done|failed|paused`), youtube_url, quality, playlist fields, drive_* fields, drive_files jsonb, split_hours/minutes (1/55), start_part_number, resume_at_seconds, dailymotion_channel/tags, result_urls jsonb, progress_*, log_tail, kaggle_status/version/error/url/triggered_at/checked_at ([[ADR-010-kaggle-job-state-and-auto-handoff]]), claimed_at
 - **youtube_cookies** single row id=1: cookies_txt, cookie_count, expires_at
+- **worker_settings** single row id=1: worker_host (`kaggle|github`), updated_by_user_id → [[ADR-011-github-actions-worker-host]]
 
 ## Migrations `apps/backend/drizzle/`
-49 SQL (`0000_thick_mimic` … `0048_colab_jobs_log_tail`). Later ones hand-written (`ADD COLUMN IF NOT EXISTS`). `0049_gamification`, `0050_colab_jobs_kaggle_state` also hand-written. **Snapshots missing for 0046–0050** → `drizzle-kit generate` may re-diff. `drizzle.config.ts`: schema `./src/db/models/*.ts`, out `./drizzle`.
+49 SQL (`0000_thick_mimic` … `0048_colab_jobs_log_tail`). Later ones hand-written (`ADD COLUMN IF NOT EXISTS`). `0049_gamification`, `0050_colab_jobs_kaggle_state`, `0051_worker_settings` also hand-written. **Snapshots missing for 0046–0051** → `drizzle-kit generate` may re-diff. `drizzle.config.ts`: schema `./src/db/models/*.ts`, out `./drizzle`.

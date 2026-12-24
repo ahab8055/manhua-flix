@@ -3,7 +3,7 @@ type: meta
 area: meta
 status: active
 created: 2026-11-08
-updated: 2026-12-17
+updated: 2026-12-24
 tags: [meta, changelog]
 related: ["[[Home]]", "[[Conventions]]"]
 ---
@@ -11,6 +11,8 @@ related: ["[[Home]]", "[[Conventions]]"]
 
 Newest first. Format: `- YYYY-MM-DD · area · what changed · [[notes]]`
 
+- 2026-12-24 · backend+admin · admin Worker host switch (Kaggle ↔ GitHub Actions), `worker_settings` table (`0051`), `GET/PUT /colab-jobs/worker-host` · [[Upload-Jobs]] [[ADR-011-github-actions-worker-host]]
+- 2026-12-18 · pipelines · Kaggle back: #73 → #74 auto hand-off done; DM notebook run marked `error` only by nbclient IOPub timeout after work finished · [[Upload-Jobs]]
 - 2026-12-17 · backend+admin+pipelines · GitHub Actions worker host (`WORKER_HOST=github`, `upload-worker.yml`, `GithubWorkerService`), admin labels name host · [[ADR-011-github-actions-worker-host]] [[Upload-Jobs]]
 - 2026-12-17 · pipelines · Kaggle UI: account OK (phone verified, 1 active event), batch runs still queued → Kaggle-side · [[Upload-Jobs]]
 - 2026-12-17 · pipelines · deleted Kaggle notebook `youtube-to-google-drive` (stuck queued) to let backend recreate it; status refresh now clears `kaggle_status` when Kaggle returns no status · [[Upload-Jobs]]

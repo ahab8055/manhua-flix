@@ -3,7 +3,7 @@ type: decision
 area: backend+admin+pipelines
 status: accepted
 created: 2026-12-17
-updated: 2026-12-17
+updated: 2026-12-24
 tags: [adr, pipeline, github-actions, kaggle]
 related: ["[[Upload-Jobs]]", "[[ADR-010-kaggle-job-state-and-auto-handoff]]", "[[Backend-Bootstrap]]"]
 ---
@@ -15,7 +15,7 @@ related: ["[[Upload-Jobs]]", "[[ADR-010-kaggle-job-state-and-auto-handoff]]", "[
 
 ## Decision (user)
 - Run the **same worker notebooks** on GitHub Actions in the **backend repo** (`.github/workflows/upload-worker.yml`). No forked worker code: the workflow extracts the notebook's code cell and runs it.
-- Switch with `WORKER_HOST=github` (unset/other = Kaggle stays). Kaggle code kept for when its queue recovers.
+- Switch in admin (Upload Jobs → Worker host, stored in `worker_settings`), 2026-12-24 user ask after Kaggle recovered: Kaggle default, GitHub as fallback. `WORKER_HOST` env only used when no row exists.
 - Backend dispatches via `POST /repos/{repo}/actions/workflows/upload-worker.yml/dispatches` with `return_run_details: true` → run id/URL stored in `kaggle_url` (columns kept, not renamed).
 - Status refresh reads `GET /actions/runs/{id}`; mapped to Kaggle vocabulary (queued/running/complete/error/cancelled) so ADR-010 logic + admin phases are reused.
 - Disk: cleanup step frees preinstalled SDKs, worker uses larger of `/` and `/mnt` (`WORKER_DIR`). Covers 20 GB source (~40 GB peak while cutting).

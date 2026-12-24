@@ -3,7 +3,7 @@ type: note
 area: admin
 status: active
 created: 2026-11-08
-updated: 2026-12-16
+updated: 2026-12-24
 tags: [admin, routes]
 related: ["[[Admin-MOC]]"]
 ---
@@ -23,7 +23,7 @@ Protected pages wrap in `<AdminShell>` (`src/components/admin-shell.tsx`). List 
 | `/manhuas/import` | admin | 4-step CSV import wizard; sequential `createManhua` per row; one channel for all rows |
 | `/manhuas/[id]/edit` | admin | full edit incl. featured order, counts; delete (cascades chapters); resend notification |
 | `/manhuas/[id]/chapters` | admin | chapter form (number, title, Dailymotion URL + preview, one image = `pageUrls[0]`); table |
-| `/upload-jobs` | admin | video pipeline UI → [[Upload-Jobs]]; one phase label (`jobPhase`), stuck → Open on Kaggle/Restart, toasts, poll 5s/30s |
+| `/upload-jobs` | admin | video pipeline UI → [[Upload-Jobs]]; one phase label (`jobPhase`), stuck → Open on Kaggle/GitHub + Restart, Worker host card (Kaggle ↔ GitHub), toasts, poll 5s/30s |
 | `/channels` | admin | list; sort `subscriberCount desc` |
 | `/channels/new`, `/channels/[id]/edit` | admin | `ChannelForm` + owner assignment |
 | `/comments` | admin | moderation feed; optimistic delete |

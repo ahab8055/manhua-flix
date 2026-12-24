@@ -3,7 +3,7 @@ type: module
 area: pipelines
 status: active
 created: 2026-11-08
-updated: 2026-12-17
+updated: 2026-12-24
 tags: [pipeline, backend]
 related: ["[[Pipelines-MOC]]", "[[Backend-MOC]]", "[[Admin-Routes]]"]
 ---
@@ -36,7 +36,8 @@ Secret (`x-colab-secret`): `GET /pending?kind=` (claim, optimistic retry ×5), `
 
 ## GitHub Actions host (`WORKER_HOST=github`) — [[ADR-011-github-actions-worker-host]]
 - `src/colab-jobs/github-worker.service.ts`: dispatch `upload-worker.yml` (inputs `kind`, `api_base`, `return_run_details`), attach if a run of that kind is queued/in_progress (matched by `run-name: worker <kind>`), status via `GET /actions/runs/{id}` from `kaggle_url`.
-- `ColabJobsService.useGithub()` picks host for `startWorker`, `refreshKaggleState`, `fetchRunLog`.
+- Host = admin setting: **Upload Jobs → Worker host** card (`WorkerHostCard`) → `GET/PUT /colab-jobs/worker-host` → `worker_settings` row id 1 (migration `0051`). No row / table missing → `WORKER_HOST` env → Kaggle. `PUT github` refused unless `GITHUB_WORKER_TOKEN` + `GITHUB_WORKER_REPO` set.
+- `ColabJobsService.getWorkerHost()` picks host for new runs (`startWorker`) and refresh; run log goes by the job's own run URL. Switching does not move a run already queued/running: Restart the stuck job after switching.
 - Workflow `.github/workflows/upload-worker.yml`: free disk, `WORKER_DIR` = larger of `/` and `/mnt`, Python 3.12 + ffmpeg, extracts notebook code cell, runs it. `concurrency` = one run per kind. 350 min timeout.
 - Notebooks: `WORK_DIR` honours `WORKER_DIR` env, else `/kaggle/working/...`.
 - Backend env: `WORKER_HOST`, `GITHUB_WORKER_TOKEN` (fine-grained, Actions read/write on the repo only), `GITHUB_WORKER_REPO`, `GITHUB_WORKER_REF`.
