@@ -40,6 +40,8 @@ Secret (`x-colab-secret`): `GET /pending?kind=` (claim, optimistic retry ×5), `
 - `ColabJobsService.getWorkerHost()` picks host for new runs (`startWorker`) and refresh; run log goes by the job's own run URL. Switching does not move a run already queued/running: Restart the stuck job after switching.
 - Workflow `.github/workflows/upload-worker.yml`: free disk, `WORKER_DIR` = larger of `/` and `/mnt`, Python 3.12 + ffmpeg, extracts notebook code cell, runs it. `concurrency` = one run per kind. 350 min timeout.
 - Notebooks: `WORK_DIR` honours `WORKER_DIR` env, else `/kaggle/working/...`.
+- Measured 2026-12-24 (smoke runs, no jobs pending): `/` and `/mnt` are the **same** disk on `ubuntu-latest`; 43 GB free with first cleanup, **52 GB** after also removing `/opt/hostedtoolcache` etc. Run ~2 min end to end.
+- Gotcha: `Path.is_file()` raises `PermissionError` on `/root/.deno` on the runner (Py 3.12) → drive notebook `deno_path` uses `os.path.isfile`.
 - Backend env: `WORKER_HOST`, `GITHUB_WORKER_TOKEN` (fine-grained, Actions read/write on the repo only), `GITHUB_WORKER_REPO`, `GITHUB_WORKER_REF`.
 - Repo Actions secrets: `COLAB_JOB_SECRET`, `GDRIVE_CLIENT_ID`, `GDRIVE_CLIENT_SECRET`, `GDRIVE_REFRESH_TOKEN`, `GDRIVE_PARENT_FOLDER` (optional), `DAILYMOTION_CLIENT_ID`, `DAILYMOTION_CLIENT_SECRET`, `DAILYMOTION_PROFILE_ID`.
 - Admin labels say GitHub/Kaggle from the run URL (`workerHost` in `apps/admin/src/lib/colab-job-phase.ts`).

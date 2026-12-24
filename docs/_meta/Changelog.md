@@ -11,6 +11,8 @@ related: ["[[Home]]", "[[Conventions]]"]
 
 Newest first. Format: `- YYYY-MM-DD · area · what changed · [[notes]]`
 
+- 2026-12-24 · pipelines · GitHub worker smoke runs pass (both kinds); fixed deno PermissionError; more disk cleanup → 52 GB free · [[Upload-Jobs]]
+- 2026-12-24 · backend+ops · 0051 recorded via `pnpm db:migrate` (rule: migrations only via drizzle); Vercel `GITHUB_WORKER_REPO` set; repo Actions secrets `GDRIVE_*` set; Vercel worker secrets are sensitive (unreadable) · [[Data-Model]] [[Upload-Jobs]]
 - 2026-12-24 · backend+admin · admin Worker host switch (Kaggle ↔ GitHub Actions), `worker_settings` table (`0051`), `GET/PUT /colab-jobs/worker-host` · [[Upload-Jobs]] [[ADR-011-github-actions-worker-host]]
 - 2026-12-18 · pipelines · Kaggle back: #73 → #74 auto hand-off done; DM notebook run marked `error` only by nbclient IOPub timeout after work finished · [[Upload-Jobs]]
 - 2026-12-17 · backend+admin+pipelines · GitHub Actions worker host (`WORKER_HOST=github`, `upload-worker.yml`, `GithubWorkerService`), admin labels name host · [[ADR-011-github-actions-worker-host]] [[Upload-Jobs]]

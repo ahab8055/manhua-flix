@@ -55,3 +55,4 @@ Drizzle models `apps/backend/src/db/models/*.ts`, re-exported by `src/db/schema.
 
 ## Migrations `apps/backend/drizzle/`
 49 SQL (`0000_thick_mimic` … `0048_colab_jobs_log_tail`). Later ones hand-written (`ADD COLUMN IF NOT EXISTS`). `0049_gamification`, `0050_colab_jobs_kaggle_state`, `0051_worker_settings` also hand-written. **Snapshots missing for 0046–0051** → `drizzle-kit generate` may re-diff. `drizzle.config.ts`: schema `./src/db/models/*.ts`, out `./drizzle`.
+- **Apply migrations only with `pnpm db:migrate`** (`drizzle-kit migrate`, `DATABASE_URL` from `apps/backend/.env`), never raw `psql -f`: keeps `drizzle.__drizzle_migrations` in step with `_journal.json` (user rule 2026-12-24). Hand-written SQL stays idempotent (`IF NOT EXISTS`). Log = 51 rows through `0051` as of 2026-12-24.
