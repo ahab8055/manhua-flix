@@ -3,7 +3,7 @@ type: meta
 area: meta
 status: active
 created: 2026-11-08
-updated: 2026-12-24
+updated: 2026-12-25
 tags: [meta, changelog]
 related: ["[[Home]]", "[[Conventions]]"]
 ---
@@ -11,6 +11,8 @@ related: ["[[Home]]", "[[Conventions]]"]
 
 Newest first. Format: `- YYYY-MM-DD · area · what changed · [[notes]]`
 
+- 2026-12-25 · pipelines · Upload queue: multi-link form, "In queue" phase, claim budget, auto new run for leftover pending jobs · [[Upload-Jobs]]
+- 2026-12-25 · admin · Upload Jobs: Drive job + Dailymotion child shown as one pipeline row (frontend only) · [[Upload-Jobs]]
 - 2026-12-24 · pipelines · GitHub worker smoke runs pass (both kinds); fixed deno PermissionError; more disk cleanup → 52 GB free · [[Upload-Jobs]]
 - 2026-12-24 · backend+ops · 0051 recorded via `pnpm db:migrate` (rule: migrations only via drizzle); Vercel `GITHUB_WORKER_REPO` set; repo Actions secrets `GDRIVE_*` set; Vercel worker secrets are sensitive (unreadable) · [[Data-Model]] [[Upload-Jobs]]
 - 2026-12-24 · backend+admin · admin Worker host switch (Kaggle ↔ GitHub Actions), `worker_settings` table (`0051`), `GET/PUT /colab-jobs/worker-host` · [[Upload-Jobs]] [[ADR-011-github-actions-worker-host]]

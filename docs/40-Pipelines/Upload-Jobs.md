@@ -3,7 +3,7 @@ type: module
 area: pipelines
 status: active
 created: 2026-11-08
-updated: 2026-12-24
+updated: 2026-12-25
 tags: [pipeline, backend]
 related: ["[[Pipelines-MOC]]", "[[Backend-MOC]]", "[[Admin-Routes]]"]
 ---
@@ -24,6 +24,9 @@ Secret (`x-colab-secret`): `GET /pending?kind=` (claim, optimistic retry ×5), `
 - Drive complete → backend auto-starts DM notebook (`startWorker(child)`); DM `paused` > 24h → auto-restart on list load ([[ADR-010-kaggle-job-state-and-auto-handoff]]).
 - Kaggle state cols `kaggle_status|version|error|url|triggered_at|checked_at` (mig `0050`); refreshed on `GET /colab-jobs` ≤ every 30s (`refreshKaggleState`). `push_failed` = ours.
 - `prepareRerun` allows `running` when Kaggle run ended (dead worker).
+- **Queue**: admin form takes many links (one per line) → one `POST /colab-jobs` each, in order. Worker loop claims oldest `pending` per kind (`claimNextPending`); new jobs attach to the active run. Pending job while run `running` → "In queue", never stuck (`colab-job-phase.ts`).
+- Worker stops claiming after `WORKER_CLAIM_BUDGET_MINUTES` (default 540 Kaggle; workflow sets 240 vs 350-min timeout). Run ended `complete|error` with pending left → `doRefreshKaggleState` starts a new run, ≤ once / 15 min (`QUEUE_RESTART_MS`), not on `cancelled`. Runs only on admin list loads (no cron), so the queue moves on while Upload Jobs is open.
+- Admin shows a Drive job and its DM child as **one row** (`#73 → #74`, "Step 1/2 · Drive" → "Step 2/2 · Dailymotion"); badge, progress, errors, Restart follow the active stage. Frontend only — backend still two jobs (`apps/admin/src/app/upload-jobs/page.tsx` `rows`, `JobRow` `stage`). Child page rows are swapped for their parent (from `related`), so a page can show fewer rows than `limit`.
 
 ## Kaggle trigger `KaggleKernelsService.triggerWorker`
 1. Replace `__INJECTED_SECRETS_B64__` in notebook with base64 JSON (COLAB_JOB_SECRET, GDRIVE_*, DAILYMOTION_*, API_BASE).
