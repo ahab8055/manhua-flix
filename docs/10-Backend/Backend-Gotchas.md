@@ -3,7 +3,7 @@ type: note
 area: backend
 status: active
 created: 2026-11-08
-updated: 2026-12-13
+updated: 2026-12-30
 tags: [backend, gotcha, security]
 related: ["[[Backend-MOC]]", "[[Bugs-MOC]]"]
 ---
@@ -36,5 +36,7 @@ Not fixed unless noted.
 
 ## Ops
 - Notification retry timer unreliable on Vercel.
+- N+1 audit 2026-12-30: fixed push delivery worker, badge unlock XP, paused-job resume. Left (bounded, not N+1): username collision probe (≤10), job claim retry (≤5), per-kind worker refresh (2 kinds).
+- Channel lists load every published manhua of the page's channels to show 3 each (one query, over-fetch).
 - `AnalyticsService.getOverview` many sequential counts, no cache.
 - Unused `@fastify/static`; stray `src/colab-jobs/__pycache__/*.pyc`; many env vars missing from `.env.example`.

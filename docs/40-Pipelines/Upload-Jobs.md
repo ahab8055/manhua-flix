@@ -3,7 +3,7 @@ type: module
 area: pipelines
 status: active
 created: 2026-11-08
-updated: 2026-12-25
+updated: 2026-12-30
 tags: [pipeline, backend]
 related: ["[[Pipelines-MOC]]", "[[Backend-MOC]]", "[[Admin-Routes]]"]
 ---
@@ -21,7 +21,7 @@ Secret (`x-colab-secret`): `GET /pending?kind=` (claim, optimistic retry ×5), `
 - Drive job complete needs folder + ≥1 part → auto child `drive_to_dailymotion` (`parentJobId`). Dailymotion complete needs `resultUrls`.
 - Pause/fail carries checkpoint → resumable, skips done parts.
 - Dailymotion caps: 15 videos / 10h per 24h (admin batch preview).
-- Drive complete → backend auto-starts DM notebook (`startWorker(child)`); DM `paused` > 24h → auto-restart on list load ([[ADR-010-kaggle-job-state-and-auto-handoff]]).
+- Drive complete → backend auto-starts DM notebook (`startWorker(child)`); DM `paused` > 24h → auto-restart on list load ([[ADR-010-kaggle-job-state-and-auto-handoff]]); all resumable jobs reset in one update and share one worker trigger (2026-12-30).
 - Kaggle state cols `kaggle_status|version|error|url|triggered_at|checked_at` (mig `0050`); refreshed on `GET /colab-jobs` ≤ every 30s (`refreshKaggleState`). `push_failed` = ours.
 - `prepareRerun` allows `running` when Kaggle run ended (dead worker).
 - **Queue**: admin form takes many links (one per line) → one `POST /colab-jobs` each, in order. Worker loop claims oldest `pending` per kind (`claimNextPending`); new jobs attach to the active run. Pending job while run `running` → "In queue", never stuck (`colab-job-phase.ts`).

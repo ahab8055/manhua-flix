@@ -3,7 +3,7 @@ type: module
 area: backend
 status: active
 created: 2026-11-08
-updated: 2026-11-11
+updated: 2026-12-30
 tags: [backend, push, notifications]
 related: ["[[Backend-MOC]]", "[[Push-Notifications]]"]
 ---
@@ -24,6 +24,12 @@ Lazy `initializeApp(cert({projectId, clientEmail, privateKey}))` (`\n` unescaped
 
 ## Per-user pushes
 Event types: channel_subscription, engagement_comment/reply/favorite, admin_broadcast. Enqueue `push_notification_deliveries` → `getMessaging().send` per active token; data adds `eventType` + `notificationId` (delivery id) so the app skips its local inbox copy. Retry exp backoff 60s→1h, max 3. Token deactivated on permanent error or 10 failures. Preferences checked per event type.
+
+## Batching (2026-12-30)
+- `processDuePendingDeliveries`: one claim query, one read each for preferences and tokens, then chunks of 50 (parallel sends, one update per table). 100 deliveries: 499 → 7 queries.
+- Claim = `next_attempt_at` pushed 5 min ahead (`DELIVERY_LEASE_MS`, `FOR UPDATE SKIP LOCKED`). Overlapping runs no longer double-send; a killed run's rows retry after the lease.
+- Results saved per chunk on purpose: saving only at the end would re-send the whole batch after a Vercel timeout.
+- Self-check: `scripts/batched-writes.check.js` (needs an empty local Postgres).
 
 ## Scheduler
 `setInterval` 60s `processDuePendingDeliveries(100)` — doesn't run reliably on Vercel; admin can hit process-pending.

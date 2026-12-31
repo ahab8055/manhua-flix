@@ -3,7 +3,7 @@ type: meta
 area: meta
 status: active
 created: 2026-11-08
-updated: 2026-12-25
+updated: 2026-12-31
 tags: [meta, changelog]
 related: ["[[Home]]", "[[Conventions]]"]
 ---
@@ -11,6 +11,8 @@ related: ["[[Home]]", "[[Conventions]]"]
 
 Newest first. Format: `- YYYY-MM-DD · area · what changed · [[notes]]`
 
+- 2026-12-31 · backend · Search/sort indexes: migration `0052` (12 indexes) applied; backend PR #2 merged and deployed to Vercel production · [[Data-Model]]
+- 2026-12-30 · backend · N+1 queries removed: push delivery worker (claim + batch), badge unlock XP (`awardXpBatch`), paused upload resume (one trigger) · [[Notifications]] [[Points-Progression]] [[Upload-Jobs]]
 - 2026-12-25 · pipelines · Upload queue: multi-link form, "In queue" phase, claim budget, auto new run for leftover pending jobs · [[Upload-Jobs]]
 - 2026-12-25 · admin · Upload Jobs: Drive job + Dailymotion child shown as one pipeline row (frontend only) · [[Upload-Jobs]]
 - 2026-12-24 · pipelines · GitHub worker smoke runs pass (both kinds); fixed deno PermissionError; more disk cleanup → 52 GB free · [[Upload-Jobs]]

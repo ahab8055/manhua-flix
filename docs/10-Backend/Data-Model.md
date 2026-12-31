@@ -3,7 +3,7 @@ type: note
 area: backend
 status: active
 created: 2026-11-08
-updated: 2026-12-24
+updated: 2026-12-31
 tags: [backend, db]
 related: ["[[Backend-MOC]]"]
 ---
@@ -53,6 +53,11 @@ Drizzle models `apps/backend/src/db/models/*.ts`, re-exported by `src/db/schema.
 - **youtube_cookies** single row id=1: cookies_txt, cookie_count, expires_at
 - **worker_settings** single row id=1: worker_host (`kaggle|github`), updated_by_user_id → [[ADR-011-github-actions-worker-host]]
 
+## Indexes
+- `0052_search_sort_indexes` (hand-written, applied to the hosted DB 2026-12-31): 12 indexes for favorites list, subscribed channels, ad reward history, push inbox + admin push log, analytics XP activity, home newest, admin users (name/date sort, trigram search on full_name/username/email).
+- Push activity indexes are on `coalesce(last_attempt_at, created_at)`; the ORDER BY must keep that exact expression.
+- Not indexed on purpose: `users.points/level/total_chapters_read` (change on every XP award), popularity and title sort + admin search on `manhuas`, small admin tables (channels, genres, broadcasts, colab_jobs, deletion requests).
+
 ## Migrations `apps/backend/drizzle/`
-49 SQL (`0000_thick_mimic` … `0048_colab_jobs_log_tail`). Later ones hand-written (`ADD COLUMN IF NOT EXISTS`). `0049_gamification`, `0050_colab_jobs_kaggle_state`, `0051_worker_settings` also hand-written. **Snapshots missing for 0046–0051** → `drizzle-kit generate` may re-diff. `drizzle.config.ts`: schema `./src/db/models/*.ts`, out `./drizzle`.
-- **Apply migrations only with `pnpm db:migrate`** (`drizzle-kit migrate`, `DATABASE_URL` from `apps/backend/.env`), never raw `psql -f`: keeps `drizzle.__drizzle_migrations` in step with `_journal.json` (user rule 2026-12-24). Hand-written SQL stays idempotent (`IF NOT EXISTS`). Log = 51 rows through `0051` as of 2026-12-24.
+49 SQL (`0000_thick_mimic` … `0048_colab_jobs_log_tail`). Later ones hand-written (`ADD COLUMN IF NOT EXISTS`). `0049_gamification`, `0050_colab_jobs_kaggle_state`, `0051_worker_settings` also hand-written. `0052_search_sort_indexes` too. **Snapshots missing for 0046–0052** → `drizzle-kit generate` may re-diff. `drizzle.config.ts`: schema `./src/db/models/*.ts`, out `./drizzle`.
+- **Apply migrations only with `pnpm db:migrate`** (`drizzle-kit migrate`, `DATABASE_URL` from `apps/backend/.env`), never raw `psql -f`: keeps `drizzle.__drizzle_migrations` in step with `_journal.json` (user rule 2026-12-24). Hand-written SQL stays idempotent (`IF NOT EXISTS`). Log = 52 rows through `0052` as of 2026-12-31.

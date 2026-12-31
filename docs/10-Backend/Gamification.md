@@ -3,7 +3,7 @@ type: module
 area: backend
 status: active
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-30
 tags: [backend, gamification, xp]
 related: ["[[Backend-MOC]]", "[[Points-Progression]]", "[[Mobile-Rewards]]", "[[ADR-007-single-xp-gamification]]"]
 ---
@@ -36,7 +36,7 @@ v1 = P0 + P1 of the brief (2026-11-26). P2 (seasonal events, user challenges) no
   - completion award → `recordChapterCompleted`: +1 video; +1 story when completed count == published chapters of that manhua (counts once).
   - `comments.service.ts create` → `recordCommentPosted` (+`users.total_comments_posted`, backfilled in 0049).
   - Hooks catch + log; never fail the main request.
-- Achievements: metrics `streak_days` (max current/longest), `chapters_total`, `stories_total` (sum daily stats), `comments_total`, `level`. Evaluated after activity/check-in/claim, up to 3 passes (badge XP can unlock level badges). Seeded 8 (streak 7 = "On Fire" special badge).
+- Achievements: metrics `streak_days` (max current/longest), `chapters_total`, `stories_total` (sum daily stats), `comments_total`, `level`. Evaluated after activity/check-in/claim, up to 3 passes (badge XP can unlock level badges). Each pass inserts all due badges in one query, XP via `awardXpBatch` ([[Points-Progression]]). Seeded 8 (streak 7 = "On Fire" special badge).
 - Leaderboard: XP earned since Monday 00:00 **UTC** across the 3 ledgers, active users only, `row_number` order (xp desc, user_id). Computed per request — `shortcut:` comment in service.
 
 ## Gotchas
