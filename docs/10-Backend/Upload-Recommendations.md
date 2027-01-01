@@ -35,7 +35,9 @@ related: ["[[ADR-012-recommendation-sources]]", "[[Admin-Routes]]", "[[Data-Mode
 - `YOUTUBE_API_KEY`, `MAL_CLIENT_ID` (source off while missing), `RECOMMENDATIONS_DISABLED_SOURCES` (comma list).
 
 ## Gotchas
-- YouTube and MyAnimeList clients have **never been run against the live API** (no keys yet).
+- MyAnimeList client has **never been run against the live API** (no key yet). YouTube checked live 2027-01-01.
+- YouTube views count only English videos whose title names the series (punctuation ignored, hashtags work) **and** that mention comics (`COMIC_WORDS`); without that, "Pick Me Up" took 940K views from an unrelated drama.
+- `YOUTUBE_API_KEY` is set in Vercel production only, and in local `.env`.
 - AniList popular titles are fetched with `rank: null` only to supply English names for MangaUpdates titles, whose own titles may be romanized.
 - YouTube: 20 searches per refresh of a 100/day limit.
 - AniList CDN covers are hotlinked in the admin.

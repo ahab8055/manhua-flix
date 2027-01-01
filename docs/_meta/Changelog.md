@@ -11,6 +11,7 @@ related: ["[[Home]]", "[[Conventions]]"]
 
 Newest first. Format: `- YYYY-MM-DD · area · what changed · [[notes]]`
 
+- 2027-01-01 · backend · YouTube switched on for recommendations; view matching fixed after first live run · [[Upload-Recommendations]]
 - 2027-01-01 · backend+admin · "What to upload next": trends from AniList, MangaUpdates, Kitsu (YouTube, MyAnimeList need keys), tables `0054` (applied), backend and admin merged, `/recommendations` page + dashboard card · [[Upload-Recommendations]] [[ADR-012-recommendation-sources]]
 - 2027-01-01 · backend · Watch history is now recorded from progress syncs (was never written) · [[2027-01-01-watch-history-never-recorded]]
 - 2027-01-01 · mobile+backend+admin · Feedback banner above tab bar, form sheet, `feedback` table (`0053`, applied to hosted DB), admin `/feedback` inbox · [[Feedback]]
