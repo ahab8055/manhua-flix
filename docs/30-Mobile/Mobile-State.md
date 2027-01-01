@@ -3,7 +3,7 @@ type: module
 area: mobile
 status: active
 created: 2026-11-08
-updated: 2026-11-11
+updated: 2027-01-01
 tags: [mobile, state]
 related: ["[[Mobile-MOC]]"]
 ---
@@ -20,6 +20,7 @@ related: ["[[Mobile-MOC]]"]
 | `push_device_token`, `push_device_token_synced_at` (resync 12h) | `services/push-notifications.ts` |
 | `release_alerts_enabled` (default true), `release_topic_subscribed` | `services/release-notifications.ts` |
 | `notification_pending_press` | parked background press |
+| `feedback_banner_snoozed_until` (ms) | `utils/feedback-banner.ts` ([[Feedback]]) |
 | `local_notification_inbox` | `services/local-notification-inbox.ts` |
 
 ## React Query ↔ device (since 2026-11-08, redesign Step 3)

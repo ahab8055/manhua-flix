@@ -3,7 +3,7 @@ type: note
 area: admin
 status: active
 created: 2026-11-08
-updated: 2026-12-25
+updated: 2027-01-01
 tags: [admin, routes]
 related: ["[[Admin-MOC]]"]
 ---
@@ -18,6 +18,7 @@ Protected pages wrap in `<AdminShell>` (`src/components/admin-shell.tsx`). List 
 | `/` | admin | dashboard: stats + analytics (top chapters, favorites, search keywords, trending, progression, notif delivery, failed, activity); 15s refetch |
 | `/users` | admin | paginated users; role/moderation filters; activate/restrict/suspend (optimistic), delete |
 | `/delete-account-requests` | admin | approve (hard-delete user) / reject with note (reactivates in-app requests); pending badge; Due column (7 days, red when overdue); matched user links to `/users?q=email` ([[Account-Deletion]]) |
+| `/feedback` | admin | user feedback; filters status (default open)/type, search; resolve/reopen ([[Feedback]]) |
 | `/manhuas` | admin | list; filters status/published/featured/channel/genre |
 | `/manhuas/new` | admin | create; cover + title image via Cloudinary; → edit page |
 | `/manhuas/import` | admin | 4-step CSV import wizard; sequential `createManhua` per row; one channel for all rows |

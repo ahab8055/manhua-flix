@@ -3,7 +3,7 @@ type: module
 area: mobile
 status: active
 created: 2026-11-08
-updated: 2026-11-11
+updated: 2027-01-01
 tags: [mobile, navigation]
 related: ["[[Mobile-MOC]]"]
 ---
@@ -36,6 +36,7 @@ Order: **Home · Search · My List (`MyList`) · Channels · Profile**. `backBeh
 - `MyList` → `MyListScreen` (Step 9, [[My-List]]); params `{ segment?: 'continue'|'favorites'|'history' }`. `WatchHistory` stack route removed (History segment). Old route name `Favorites` removed.
 - `src/components/BottomTabBar.tsx`: kit `Icon` + tokens; active = filled icon + brand label + 3px top indicator; `tablist`/`tab` roles, `testID="tab-<Route>"`, min height 56; emits `tabPress`/`tabLongPress`.
 - Re-tap active tab → scroll to top via `useScrollToTop(scrollToTopRef)` in Home/Search/My List (active segment list)/Channels/Profile main scrollers.
+- `FeedbackBanner` is docked above the tab bar via the `tabBar` renderer ([[Feedback]]).
 - Tab-bar ad banner removed (D-20); see [[Mobile-Ads]].
 - Legacy content (pre-Step 5): Channels · Favorites · Home(centre) · Search · Profile; screens: Home (featured carousel, continue watching, recently added, new updates) · Search (genres, recs, history, suggestions) · Profile (RPG stats/rank/level, avatar upload, notif prefs, release-alerts toggle, links, logout).
 

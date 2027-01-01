@@ -3,7 +3,7 @@ type: module
 area: admin
 status: active
 created: 2026-11-08
-updated: 2026-11-08
+updated: 2027-01-01
 tags: [admin, api]
 related: ["[[Admin-MOC]]", "[[Backend-API]]"]
 ---
@@ -26,6 +26,7 @@ Types live beside API fns in `src/lib/*-api.ts` (no shared types pkg).
 | Ad analytics | `ad-analytics-api.ts` | `GET /admin/ad-analytics/overview?from&to`, `GET /admin/ad-analytics/daily?days` |
 | Deletion (admin) | `admin-account-deletion-requests-api.ts` | `GET /admin/account-deletion-requests`, `POST …/:id/approve`, `PATCH …/:id/reject` |
 | Deletion (public) | `account-deletion-requests-api.ts` | `POST /legal/delete-account/requests` (uses `fetch`, no auth) |
+| Feedback | `feedback-api.ts` | `GET /admin/feedback`, `PATCH /admin/feedback/:id` |
 | Channels | `channels-api.ts` | `GET/POST /channels`, `GET/PATCH /channels/:id`, `GET/POST /channels/:id/owners`, `DELETE /channels/:id/owners/:userId` |
 | Cloudinary | `cloudinary-api.ts` | `POST /cloudinary/upload {image(base64), folder, oldUrl}`, `POST /cloudinary/delete {url}` |
 | Upload jobs | `colab-jobs-api.ts` | `POST/GET /colab-jobs`, `GET/DELETE /colab-jobs/:id`, `POST /colab-jobs/:id/run`, `POST /colab-jobs/:id/drive-folder`, `GET /colab-jobs/:id/logs?kaggle=1`, `GET /colab-jobs/cookies/status`, `POST /colab-jobs/cookies` |

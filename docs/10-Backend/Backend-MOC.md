@@ -3,7 +3,7 @@ type: moc
 area: backend
 status: active
 created: 2026-11-08
-updated: 2026-11-26
+updated: 2027-01-01
 tags: [moc, backend]
 related: ["[[Home]]", "[[Admin-MOC]]", "[[Mobile-MOC]]"]
 ---
@@ -22,4 +22,5 @@ related: ["[[Home]]", "[[Admin-MOC]]", "[[Mobile-MOC]]"]
 - [[Upload-Jobs]] — colab-jobs module: YouTube → Drive → Dailymotion on Kaggle
 - [[Backend-Integrations]] — Firebase, Cloudinary, Mailjet, Dailymotion, Kaggle, Drive
 - [[Account-Deletion]] — in-app deletion request, disable-now, admin approve/reject
+- [[Feedback]] — in-app feedback/issue form, admin inbox (cross-app)
 - [[Backend-Gotchas]] — known issues found on scan

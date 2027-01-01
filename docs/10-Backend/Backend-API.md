@@ -3,7 +3,7 @@ type: module
 area: backend
 status: active
 created: 2026-11-08
-updated: 2026-12-13
+updated: 2027-01-01
 tags: [backend, api]
 related: ["[[Backend-MOC]]", "[[Admin-API-Client]]", "[[Mobile-API]]"]
 ---
@@ -47,4 +47,5 @@ Pub: `GET /channels`, `/channels/:id`, `/channels/:id/manhuas` (`page`, `limit`,
 - progression-config R(admin): `GET/PUT /admin/progression-config`
 - cloudinary R(admin,user): `POST /cloudinary/upload {image, folder?, oldUrl?}`, `POST /cloudinary/delete {url}`
 - account deletion: `POST /account-deletion-requests/me` Auth (body `{confirmation:"DELETE", reason?}`, disables account, [[Account-Deletion]]); `POST /legal/delete-account/requests` Pub; R(admin) `GET /admin/account-deletion-requests`, `POST …/:id/approve` (hard delete, match by email+username), `PATCH …/:id/reject`
+- feedback: `POST /feedback {type, message, appVersion?}` R(user,admin); `GET /admin/feedback`, `PATCH /admin/feedback/:id {status}` R(admin) ([[Feedback]])
 - colab-jobs → [[Upload-Jobs]]

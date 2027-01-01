@@ -3,7 +3,7 @@ type: moc
 area: mobile
 status: active
 created: 2026-11-08
-updated: 2026-11-26
+updated: 2027-01-01
 tags: [moc, mobile]
 related: ["[[Home]]", "[[ADR-001-android-only-store-driven]]"]
 ---
@@ -28,6 +28,7 @@ related: ["[[Home]]", "[[ADR-001-android-only-store-driven]]"]
 - [[Mobile-Rewards]] — Rewards screen: XP bar, streak, daily quests, badges, weekly leaderboard; daily check-in host
 - [[My-List]] — My List tab: Continue / Favorites / History, infinite lists, Undo removes (Step 9)
 - [[Mobile-Settings]] — Settings + Delete account screens (Step 8)
+- [[Feedback]] — feedback banner above the tab bar + form sheet
 - [[Mobile-UI-Kit]] — shared redesign components + icons + dev gallery
 - [[Android-Build]] — gradle, signing, env files, release output
 - [[Mobile-Gotchas]]
