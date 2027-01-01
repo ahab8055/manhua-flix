@@ -23,4 +23,5 @@ related: ["[[Home]]", "[[Admin-MOC]]", "[[Mobile-MOC]]"]
 - [[Backend-Integrations]] — Firebase, Cloudinary, Mailjet, Dailymotion, Kaggle, Drive
 - [[Account-Deletion]] — in-app deletion request, disable-now, admin approve/reject
 - [[Feedback]] — in-app feedback/issue form, admin inbox (cross-app)
+- [[Upload-Recommendations]] — what to upload next: platform trends + app demand (cross-app)
 - [[Backend-Gotchas]] — known issues found on scan

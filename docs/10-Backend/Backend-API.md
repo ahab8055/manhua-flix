@@ -38,7 +38,7 @@ Pub: `GET /channels`, `/channels/:id`, `/channels/:id/manhuas` (`page`, `limit`,
 - favorites R(user,admin): `GET /favorites`, `GET/POST/DELETE /favorites/:manhuaId` (POST → engagement push)
 - genres: `GET /genres` Pub; `GET /genres/admin`, `POST/PATCH/DELETE` R(admin). `manhuas.genres` is jsonb names, no FK.
 - home-feed: `GET /home-feed/featured|recently-added|new-updates` Pub; `/continue-watching` R(user,admin) (hardcoded 90% cutoff)
-- watch-progress R(user,admin): `GET /me`, `GET/DELETE /:manhuaId`, `POST /:manhuaId/chapters/:chapterId` → completion points ([[Points-Progression]])
+- watch-progress R(user,admin): `GET /me`, `GET/DELETE /:manhuaId`, `POST /:manhuaId/chapters/:chapterId` → completion points ([[Points-Progression]]) + `watch_history` row ([[2027-01-01-watch-history-never-recorded]])
 - watch-history R(user,admin): `POST /watch-history`; `GET /me?page&limit` → `{data,meta}` (no `page` → legacy bare array `?limit&offset`, kept for old app builds); `DELETE /me` clear all (204); `DELETE /:entryId` own entry (204/404). Items include chapter `dailymotion*` fields ([[My-List]])
 - search-history R(user,admin): `POST`, `GET /me`, `DELETE /:id`, `DELETE /me`
 - rewarded ads / ad engagement → [[Rewarded-Ads]]
@@ -48,4 +48,5 @@ Pub: `GET /channels`, `/channels/:id`, `/channels/:id/manhuas` (`page`, `limit`,
 - cloudinary R(admin,user): `POST /cloudinary/upload {image, folder?, oldUrl?}`, `POST /cloudinary/delete {url}`
 - account deletion: `POST /account-deletion-requests/me` Auth (body `{confirmation:"DELETE", reason?}`, disables account, [[Account-Deletion]]); `POST /legal/delete-account/requests` Pub; R(admin) `GET /admin/account-deletion-requests`, `POST …/:id/approve` (hard delete, match by email+username), `PATCH …/:id/reject`
 - feedback: `POST /feedback {type, message, appVersion?}` R(user,admin); `GET /admin/feedback`, `PATCH /admin/feedback/:id {status}` R(admin) ([[Feedback]])
+- upload recommendations R(admin): `GET /admin/recommendations`, `POST …/refresh`, `PATCH …/decision` ([[Upload-Recommendations]])
 - colab-jobs → [[Upload-Jobs]]

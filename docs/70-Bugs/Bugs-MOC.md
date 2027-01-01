@@ -17,6 +17,7 @@ Non-obvious bugs, root causes, traps. New bug note: `70-Bugs/YYYY-MM-DD-slug.md`
 - [[Mobile-Gotchas]]
 
 ## Bug notes
+- [[2027-01-01-watch-history-never-recorded]] — History empty for everyone: app never wrote it; backend now records it from progress syncs (merged 2027-01-01)
 - [[2026-11-26-date-param-in-raw-sql]] — `/ads/claim` 500: JS Date inside raw sql`` with postgres-js (fixed on `feat/gamification`)
 - [[2026-11-11-seeall-popular-empty]] — SeeAll Popular empty: search ignored an explicit sort without filters (fixed Step 18, needs backend deploy)
 - [[2026-11-11-email-signin-lands-on-profile]] — sign-in sheet "Use email" reset the app to Profile, losing the guest's screen (fixed Step 17)

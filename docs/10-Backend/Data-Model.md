@@ -53,6 +53,7 @@ Drizzle models `apps/backend/src/db/models/*.ts`, re-exported by `src/db/schema.
 - **colab_jobs**: kind (`legacy|youtube_to_drive|drive_to_dailymotion`), parent_job_id self, status (`pending|running|done|failed|paused`), youtube_url, quality, playlist fields, drive_* fields, drive_files jsonb, split_hours/minutes (1/55), start_part_number, resume_at_seconds, dailymotion_channel/tags, result_urls jsonb, progress_*, log_tail, kaggle_status/version/error/url/triggered_at/checked_at ([[ADR-010-kaggle-job-state-and-auto-handoff]]), claimed_at
 - **youtube_cookies** single row id=1: cookies_txt, cookie_count, expires_at
 - **worker_settings** single row id=1: worker_host (`kaggle|github`), updated_by_user_id → [[ADR-011-github-actions-worker-host]]
+- **recommendation_sources** (source pk): items jsonb, fetched_at, attempted_at, error; **recommendation_decisions** (key pk): status, item jsonb ([[Upload-Recommendations]])
 
 ## Indexes
 - `0052_search_sort_indexes` (hand-written, applied to the hosted DB 2026-12-31): 12 indexes for favorites list, subscribed channels, ad reward history, push inbox + admin push log, analytics XP activity, home newest, admin users (name/date sort, trigram search on full_name/username/email).
@@ -60,5 +61,5 @@ Drizzle models `apps/backend/src/db/models/*.ts`, re-exported by `src/db/schema.
 - Not indexed on purpose: `users.points/level/total_chapters_read` (change on every XP award), popularity and title sort + admin search on `manhuas`, small admin tables (channels, genres, broadcasts, colab_jobs, deletion requests).
 
 ## Migrations `apps/backend/drizzle/`
-49 SQL (`0000_thick_mimic` … `0048_colab_jobs_log_tail`). Later ones hand-written (`ADD COLUMN IF NOT EXISTS`). `0049_gamification`, `0050_colab_jobs_kaggle_state`, `0051_worker_settings` also hand-written. `0052_search_sort_indexes` too. `0053_feedback` too (applied to the hosted DB 2027-01-01). **Snapshots missing for 0046–0053** → `drizzle-kit generate` may re-diff. `drizzle.config.ts`: schema `./src/db/models/*.ts`, out `./drizzle`.
+49 SQL (`0000_thick_mimic` … `0048_colab_jobs_log_tail`). Later ones hand-written (`ADD COLUMN IF NOT EXISTS`). `0049_gamification`, `0050_colab_jobs_kaggle_state`, `0051_worker_settings` also hand-written. `0052_search_sort_indexes` too. `0053_feedback` too (applied to the hosted DB 2027-01-01). `0054_upload_recommendations` too (applied to the hosted DB 2027-01-01). **Snapshots missing for 0046–0054** → `drizzle-kit generate` may re-diff. `drizzle.config.ts`: schema `./src/db/models/*.ts`, out `./drizzle`.
 - **Apply migrations only with `pnpm db:migrate`** (`drizzle-kit migrate`, `DATABASE_URL` from `apps/backend/.env`), never raw `psql -f`: keeps `drizzle.__drizzle_migrations` in step with `_journal.json` (user rule 2026-12-24). Hand-written SQL stays idempotent (`IF NOT EXISTS`). Log = 53 rows through `0053` as of 2027-01-01.

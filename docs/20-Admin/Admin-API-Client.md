@@ -26,6 +26,7 @@ Types live beside API fns in `src/lib/*-api.ts` (no shared types pkg).
 | Ad analytics | `ad-analytics-api.ts` | `GET /admin/ad-analytics/overview?from&to`, `GET /admin/ad-analytics/daily?days` |
 | Deletion (admin) | `admin-account-deletion-requests-api.ts` | `GET /admin/account-deletion-requests`, `POST …/:id/approve`, `PATCH …/:id/reject` |
 | Deletion (public) | `account-deletion-requests-api.ts` | `POST /legal/delete-account/requests` (uses `fetch`, no auth) |
+| Upload recommendations | `recommendations-api.ts` | `GET /admin/recommendations`, `POST …/refresh`, `PATCH …/decision` |
 | Feedback | `feedback-api.ts` | `GET /admin/feedback`, `PATCH /admin/feedback/:id` |
 | Channels | `channels-api.ts` | `GET/POST /channels`, `GET/PATCH /channels/:id`, `GET/POST /channels/:id/owners`, `DELETE /channels/:id/owners/:userId` |
 | Cloudinary | `cloudinary-api.ts` | `POST /cloudinary/upload {image(base64), folder, oldUrl}`, `POST /cloudinary/delete {url}` |
